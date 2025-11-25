@@ -1,0 +1,141 @@
+# 错误页面 - 404 Not Found
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - 经济学博士AI智能体</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 60px 20px;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .suggestions {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .suggestions h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .suggestions ul {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .suggestions li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .suggestions li::before {
+            content: '📌';
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> 经济学博士AI智能体</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="error-container">
+            <div class="error-code">404</div>
+            <div class="error-message">哎呀，页面未找到！</div>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-home"></i> 返回首页
+            </a>
+            
+            <div class="suggestions">
+                <h3>您可能在寻找：</h3>
+                <ul>
+                    <li><a href="index.html">智能体首页 - 开始您的学术研究之旅</a></li>
+                    <li><a href="index.html#about">了解我们的功能和特色</a></li>
+                    <li><a href="index.html#features">查看详细功能介绍</a></li>
+                    <li><a href="https://github.com/your-username/economics-ai-agent">项目GitHub仓库</a></li>
+                    <li><a href="mailto:your-email@example.com">联系我们的技术支持</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 经济学博士AI智能体. 基于先进的AI技术构建.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 404页面的自动重定向逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检测用户来源并提供建议
+            const currentPath = window.location.pathname;
+            
+            // 如果是深层链接，尝试重定向到主页面
+            if (currentPath !== '/' && currentPath !== '/index.html') {
+                console.log('404页面：尝试重定向到首页');
+                setTimeout(() => {
+                    window.location.href = '/index.html';
+                }, 5000);
+            }
+            
+            // 记录404错误（如果启用了分析）
+            if (typeof gtag !== 'undefined') {
+                gtag('event', '404_error', {
+                    'page_location': currentPath
+                });
+            }
+        });
+    </script>
+</body>
+</html>
